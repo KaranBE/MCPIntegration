@@ -1,0 +1,59 @@
+RESUME — ALEX RODRIGUEZ
+========================
+Email: alex.rodriguez@email.com | Phone: +1-555-0103
+LinkedIn: linkedin.com/in/alexrodriguez
+Location: Austin, TX
+
+PROFESSIONAL SUMMARY
+--------------------
+DevOps Engineer with 5 years of experience in cloud infrastructure, CI/CD
+automation, and site reliability engineering. Expertise in AWS, Kubernetes,
+and Infrastructure as Code. Focused on building resilient, scalable systems
+with 99.99% uptime guarantees.
+
+TECHNICAL SKILLS
+----------------
+Languages: Python, Bash, Go, YAML, HCL
+Cloud Platforms: AWS (EKS, ECS, Lambda, CloudFormation), GCP, Azure
+Containers & Orchestration: Docker, Kubernetes, Helm, Istio
+CI/CD: Jenkins, GitHub Actions, ArgoCD, CircleCI
+IaC: Terraform, Ansible, Pulumi, CloudFormation
+Monitoring: Prometheus, Grafana, Datadog, PagerDuty, ELK Stack
+Databases: PostgreSQL, MySQL, Redis, DynamoDB
+Networking: VPC, Load Balancers, CDN, DNS, WAF
+
+WORK EXPERIENCE
+---------------
+Senior DevOps Engineer — CloudScale Inc., Austin, TX
+Apr 2022 – Present
+• Architected multi-region Kubernetes clusters on AWS EKS serving 2M+ requests/min
+• Reduced infrastructure costs by 35% through right-sizing and spot instance strategies
+• Built GitOps deployment pipeline with ArgoCD enabling 50+ daily deployments
+• Implemented comprehensive monitoring stack (Prometheus + Grafana) with
+  custom alerting reducing MTTR from 45min to 8min
+• Led incident response for Tier-1 services, maintaining 99.99% SLA
+
+DevOps Engineer — WebServe Technologies, Dallas, TX
+Jan 2020 – Mar 2022
+• Migrated monolithic application to microservices on Docker/Kubernetes
+• Automated infrastructure provisioning with Terraform across 3 AWS regions
+• Configured CI/CD pipelines in Jenkins reducing build times by 50%
+• Managed database replication and failover for PostgreSQL clusters
+
+Systems Administrator — TechStart LLC, Houston, TX
+Jun 2018 – Dec 2019
+• Maintained Linux server fleet of 200+ instances
+• Implemented configuration management using Ansible
+• Set up monitoring with Nagios and ELK stack
+• Automated routine tasks with Bash and Python scripts
+
+EDUCATION
+---------
+B.S. Information Technology — University of Texas at Austin (2018)
+GPA: 3.5/4.0
+
+CERTIFICATIONS
+--------------
+• AWS Solutions Architect – Professional (2023)
+• Certified Kubernetes Administrator (CKA) (2022)
+• HashiCorp Terraform Associate (2021)

@@ -1,0 +1,31 @@
+JOB DESCRIPTION — Machine Learning Engineer
+=============================================
+
+Company: DeepTech AI
+Location: San Francisco, CA (Remote-friendly)
+Employment Type: Full-Time
+Salary Range: $160,000 - $220,000
+
+ABOUT THE ROLE
+--------------
+We are looking for an ML Engineer to build and deploy production-grade
+machine learning systems. You will work on NLP, LLMs, and RAG pipelines
+serving millions of users.
+
+MUST-HAVE REQUIREMENTS
+----------------------
+• 3+ years of experience in machine learning engineering
+• Strong proficiency in Python and ML frameworks (PyTorch or TensorFlow)
+• Experience deploying ML models to production at scale
+• Knowledge of NLP and transformer architectures
+• Experience with MLOps tools (MLflow, Kubeflow, or similar)
+• Familiarity with cloud platforms (AWS SageMaker, GCP Vertex AI)
+• Strong understanding of data pipelines and feature engineering
+
+NICE-TO-HAVE REQUIREMENTS
+--------------------------
+• Experience with LLMs and fine-tuning (LoRA, QLoRA)
+• Knowledge of RAG architectures and vector databases
+• Published research in ML/AI conferences
+• Experience with distributed training
+• Contributions to open-source ML projects

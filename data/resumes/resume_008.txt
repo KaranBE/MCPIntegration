@@ -1,0 +1,55 @@
+RESUME — PRIYA SHARMA
+======================
+Email: priya.sharma@email.com | Phone: +1-555-0108
+LinkedIn: linkedin.com/in/priyasharma
+Location: San Jose, CA
+
+PROFESSIONAL SUMMARY
+--------------------
+ML Engineer with 5 years of experience deploying production machine learning
+systems at scale. Expert in deep learning, NLP, and MLOps. Published researcher
+with experience bridging academic ML research and real-world product deployment.
+
+TECHNICAL SKILLS
+----------------
+Languages: Python, C++, SQL, Rust
+ML/AI: PyTorch, TensorFlow, JAX, Hugging Face, LangChain, LlamaIndex
+MLOps: MLflow, Kubeflow, Weights & Biases, Ray, ONNX, TensorRT
+Data: Apache Spark, Airflow, dbt, Pandas, Polars
+Cloud: AWS (SageMaker, Bedrock), GCP (Vertex AI), Azure ML
+Infrastructure: Docker, Kubernetes, Terraform
+LLM: Fine-tuning (LoRA, QLoRA), RAG, Prompt Engineering, RLHF, Agents
+
+WORK EXPERIENCE
+---------------
+Senior ML Engineer — LLM Systems Inc., San Jose, CA
+Mar 2022 – Present
+• Built RAG pipeline processing 10M+ documents for enterprise knowledge base
+• Fine-tuned LLMs (Llama 2, Mistral) with LoRA achieving 15% accuracy improvement
+• Designed model serving infrastructure on Kubernetes handling 5K requests/sec
+• Implemented A/B testing framework for model evaluation across 20+ experiments
+• Reduced inference latency from 2s to 200ms through ONNX optimization and batching
+
+ML Engineer — VisionAI Corp., Mountain View, CA
+Jun 2020 – Feb 2022
+• Deployed computer vision models for defect detection achieving 98.5% precision
+• Built automated retraining pipeline using Kubeflow and MLflow
+• Designed feature store serving 500+ ML features in real-time
+• Mentored 2 junior engineers on ML best practices
+
+Research Engineer — Stanford AI Lab, Stanford, CA
+Aug 2018 – May 2020
+• Published 3 papers on efficient transformer architectures (ACL, EMNLP)
+• Implemented novel attention mechanisms achieving SOTA on 4 NLP benchmarks
+• Contributed to open-source ML frameworks (10K+ GitHub stars combined)
+
+EDUCATION
+---------
+M.S. Computer Science (AI Track) — Stanford University (2020)
+B.Tech. Computer Science — IIT Bombay (2018)
+GPA: 3.9/4.0
+
+CERTIFICATIONS
+--------------
+• Google Professional Machine Learning Engineer (2023)
+• NVIDIA Deep Learning Institute – Fundamentals of Deep Learning (2021)

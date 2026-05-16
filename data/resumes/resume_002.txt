@@ -1,0 +1,58 @@
+RESUME — JANE CHEN
+==================
+Email: jane.chen@email.com | Phone: +1-555-0102
+LinkedIn: linkedin.com/in/janechen | Portfolio: janechen.dev
+Location: New York, NY
+
+PROFESSIONAL SUMMARY
+--------------------
+Data Scientist with 4 years of experience in machine learning, statistical
+modeling, and data-driven product development. Skilled in Python, TensorFlow,
+and building end-to-end ML pipelines. Strong communicator who bridges the gap
+between technical teams and business stakeholders.
+
+TECHNICAL SKILLS
+----------------
+Languages: Python, R, SQL, Scala
+ML/AI: TensorFlow, PyTorch, Scikit-learn, Hugging Face Transformers, XGBoost
+Data Engineering: Apache Spark, Airflow, dbt, Kafka
+Databases: PostgreSQL, BigQuery, Snowflake, Elasticsearch
+Visualization: Matplotlib, Seaborn, Plotly, Tableau
+Cloud: GCP (Vertex AI, BigQuery, Cloud Run), AWS (SageMaker, S3)
+Tools: Jupyter, MLflow, DVC, Git, Docker
+
+WORK EXPERIENCE
+---------------
+Data Scientist — AI Insights Corp., New York, NY
+Mar 2022 – Present
+• Built recommendation engine using collaborative filtering and deep learning,
+  improving click-through rates by 25%
+• Deployed NLP models for sentiment analysis processing 1M+ customer reviews
+• Created automated ML pipelines using Airflow and MLflow for model retraining
+• Presented findings to C-level executives, translating complex models into
+  actionable business insights
+
+Junior Data Scientist — AnalyticsPro, Boston, MA
+Jul 2020 – Feb 2022
+• Developed churn prediction model achieving 92% AUC using XGBoost
+• Performed A/B testing for product features, analyzing results with
+  Bayesian statistics
+• Built interactive dashboards in Tableau for marketing team KPIs
+• Cleaned and processed datasets of 50M+ records using PySpark
+
+Research Assistant — MIT CSAIL, Cambridge, MA
+Sep 2018 – Jun 2020
+• Published 2 papers on transformer architectures for NLP tasks
+• Implemented attention mechanisms in PyTorch for text classification
+• Contributed to open-source NLP toolkit with 500+ GitHub stars
+
+EDUCATION
+---------
+M.S. Computer Science (ML Specialization) — MIT, Cambridge, MA (2020)
+B.S. Mathematics — UC Berkeley, Berkeley, CA (2018)
+GPA: 3.9/4.0
+
+CERTIFICATIONS
+--------------
+• Google Professional Machine Learning Engineer (2023)
+• DeepLearning.AI TensorFlow Developer Certificate (2021)

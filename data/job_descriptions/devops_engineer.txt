@@ -1,0 +1,31 @@
+JOB DESCRIPTION — Senior DevOps Engineer
+==========================================
+
+Company: CloudNine Infrastructure
+Location: Austin, TX (Hybrid)
+Employment Type: Full-Time
+Salary Range: $140,000 - $190,000
+
+ABOUT THE ROLE
+--------------
+We need a Senior DevOps Engineer to build and maintain our cloud
+infrastructure. You will design CI/CD pipelines, manage Kubernetes
+clusters, and ensure 99.99% uptime for our SaaS platform.
+
+MUST-HAVE REQUIREMENTS
+----------------------
+• 4+ years of experience in DevOps or SRE roles
+• Expert-level knowledge of AWS or GCP
+• Strong experience with Kubernetes and Docker
+• Proficiency in Infrastructure as Code (Terraform)
+• Experience with CI/CD tools (Jenkins, GitHub Actions, ArgoCD)
+• Strong scripting skills (Python, Bash)
+• Experience with monitoring and observability (Prometheus, Grafana)
+
+NICE-TO-HAVE REQUIREMENTS
+--------------------------
+• Certified Kubernetes Administrator (CKA)
+• Experience with service mesh (Istio)
+• Knowledge of GitOps practices
+• Experience with cost optimization strategies
+• Incident management and on-call experience

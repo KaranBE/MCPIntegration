@@ -1,0 +1,60 @@
+RESUME — MICHAEL OKONKWO
+=========================
+Email: michael.okonkwo@email.com | Phone: +1-555-0105
+LinkedIn: linkedin.com/in/michaelokonkwo
+Location: Seattle, WA
+
+PROFESSIONAL SUMMARY
+--------------------
+Backend Engineer with 7 years of experience designing high-throughput
+distributed systems. Expert in Java, Spring Boot, and event-driven architectures.
+Track record of building platforms processing billions of events daily at
+enterprise scale.
+
+TECHNICAL SKILLS
+----------------
+Languages: Java, Kotlin, Python, Go, SQL
+Backend: Spring Boot, Quarkus, gRPC, GraphQL
+Messaging: Apache Kafka, RabbitMQ, AWS SQS/SNS
+Databases: PostgreSQL, MySQL, Cassandra, MongoDB, Redis, DynamoDB
+Cloud: AWS (ECS, Lambda, RDS, ElastiCache), Azure
+DevOps: Docker, Kubernetes, Jenkins, Terraform
+Architecture: Microservices, Event Sourcing, CQRS, Domain-Driven Design
+Testing: JUnit, Mockito, Testcontainers, Contract Testing
+
+WORK EXPERIENCE
+---------------
+Staff Backend Engineer — FinServe Platform, Seattle, WA
+Feb 2021 – Present
+• Designed event-driven payment processing system handling 50K TPS using
+  Kafka and Spring Boot with exactly-once semantics
+• Led migration from monolith to 25+ microservices, reducing release
+  cycles from monthly to daily
+• Implemented distributed caching with Redis reducing database load by 60%
+• Established engineering best practices: code review guidelines, ADRs,
+  and RFC process adopted by 100+ engineers
+• Mentored 6 engineers, 2 promoted to senior within 18 months
+
+Senior Backend Engineer — E-Commerce Plus, San Francisco, CA
+Mar 2018 – Jan 2021
+• Built inventory management system processing 100M+ SKU updates/day
+• Designed RESTful APIs serving 15M+ daily active users
+• Implemented CQRS pattern for order service improving read throughput 10x
+• Reduced service latency p99 from 500ms to 50ms through query optimization
+
+Software Engineer — DataSync Corp., Portland, OR
+Jul 2016 – Feb 2018
+• Developed data synchronization services using Java and Spring
+• Built ETL pipelines processing 5TB+ of data daily
+• Created monitoring dashboards for system health tracking
+
+EDUCATION
+---------
+M.S. Software Engineering — Carnegie Mellon University (2016)
+B.S. Computer Engineering — Georgia Tech (2014)
+GPA: 3.8/4.0
+
+CERTIFICATIONS
+--------------
+• AWS Solutions Architect – Professional (2022)
+• Spring Professional Certification (2020)

@@ -1,0 +1,55 @@
+RESUME — JOHN MITCHELL
+========================
+Email: john.mitchell@email.com | Phone: +1-555-0101
+LinkedIn: linkedin.com/in/johnmitchell | GitHub: github.com/jmitchell
+Location: San Francisco, CA
+
+PROFESSIONAL SUMMARY
+--------------------
+Senior Full-Stack Developer with 6+ years of experience building scalable web
+applications. Expert in React, Node.js, and cloud-native architectures. Proven
+track record of leading engineering teams and delivering products used by
+millions of users. Passionate about clean code and developer experience.
+
+TECHNICAL SKILLS
+----------------
+Languages: JavaScript (ES6+), TypeScript, Python, Go
+Frontend: React, Next.js, Redux, Tailwind CSS, HTML5, CSS3
+Backend: Node.js, Express, FastAPI, GraphQL
+Databases: PostgreSQL, MongoDB, Redis, DynamoDB
+Cloud & DevOps: AWS (EC2, S3, Lambda, ECS), Docker, Kubernetes, Terraform
+Testing: Jest, Cypress, React Testing Library
+Tools: Git, GitHub Actions, Jira, Figma
+
+WORK EXPERIENCE
+---------------
+Senior Software Engineer — TechCorp Inc., San Francisco, CA
+Jan 2022 – Present
+• Led a team of 5 engineers to build a real-time analytics dashboard using
+  React, TypeScript, and D3.js serving 500K+ daily active users
+• Designed microservices architecture on AWS reducing latency by 40%
+• Implemented CI/CD pipelines with GitHub Actions, cutting deployment time by 60%
+• Mentored 3 junior developers through structured code review sessions
+
+Software Engineer — DataFlow Systems, Seattle, WA
+Jun 2019 – Dec 2021
+• Built responsive SPA using React and Redux handling 10M+ API calls/day
+• Developed RESTful APIs with Node.js and Express backed by PostgreSQL
+• Optimized database queries reducing average response time from 800ms to 120ms
+• Contributed to open-source component library used by 200+ internal projects
+
+Junior Developer — WebStart Agency, Portland, OR
+Aug 2017 – May 2019
+• Created 15+ client websites using React, HTML5, and CSS3
+• Integrated third-party APIs (Stripe, Twilio, SendGrid)
+• Participated in Agile sprints with 2-week iterations
+
+EDUCATION
+---------
+B.S. Computer Science — University of Washington, Seattle, WA (2017)
+GPA: 3.7/4.0
+
+CERTIFICATIONS
+--------------
+• AWS Solutions Architect – Associate (2023)
+• Google Cloud Professional Developer (2022)

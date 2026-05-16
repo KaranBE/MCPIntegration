@@ -1,0 +1,54 @@
+JOB DESCRIPTION — Senior React Developer
+==========================================
+
+Company: TechVision Corp.
+Location: San Francisco, CA (Hybrid)
+Employment Type: Full-Time
+Salary Range: $150,000 - $200,000
+
+ABOUT THE ROLE
+--------------
+We are looking for a Senior React Developer to join our product engineering
+team and help build the next generation of our SaaS platform. You will work
+on complex UI challenges, mentor junior developers, and collaborate closely
+with designers and backend engineers.
+
+MUST-HAVE REQUIREMENTS
+----------------------
+• 4+ years of professional experience with React and TypeScript
+• Strong understanding of React ecosystem (Redux/Zustand, React Router, React Query)
+• Experience with Next.js for server-side rendering and static generation
+• Proficiency in modern CSS (Tailwind CSS, CSS Modules, or Styled Components)
+• Experience with testing frameworks (Jest, React Testing Library, Cypress)
+• Strong understanding of RESTful APIs and GraphQL
+• Experience with Git and CI/CD pipelines
+• Excellent communication skills and ability to mentor junior developers
+
+NICE-TO-HAVE REQUIREMENTS
+--------------------------
+• Experience with Node.js/Express backend development
+• Knowledge of cloud platforms (AWS, GCP)
+• Familiarity with design tools (Figma)
+• Experience with accessibility standards (WCAG)
+• Contributions to open-source projects
+• Experience with performance optimization and Core Web Vitals
+• Knowledge of micro-frontend architectures
+
+RESPONSIBILITIES
+----------------
+• Build and maintain complex React components and features
+• Lead technical design discussions and architecture decisions
+• Write clean, testable, and well-documented code
+• Conduct code reviews and mentor junior team members
+• Collaborate with UX designers to implement pixel-perfect designs
+• Optimize application performance and Core Web Vitals
+• Participate in agile ceremonies (standups, sprint planning, retros)
+
+BENEFITS
+--------
+• Competitive salary + equity
+• Health, dental, and vision insurance
+• 401(k) with 4% match
+• Unlimited PTO
+• $2,000 annual learning budget
+• Remote work flexibility

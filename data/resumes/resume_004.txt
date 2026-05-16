@@ -1,0 +1,56 @@
+RESUME — SARAH PATEL
+=====================
+Email: sarah.patel@email.com | Phone: +1-555-0104
+LinkedIn: linkedin.com/in/sarahpatel
+Location: Chicago, IL
+
+PROFESSIONAL SUMMARY
+--------------------
+Frontend Developer with 3 years of experience specializing in React ecosystem
+and modern JavaScript. Passionate about creating accessible, performant user
+interfaces with pixel-perfect designs. Strong background in UI/UX collaboration
+and design system development.
+
+TECHNICAL SKILLS
+----------------
+Languages: JavaScript (ES6+), TypeScript, HTML5, CSS3, SASS
+Frontend: React, Next.js, Vue.js, Redux, Zustand, React Query
+Styling: Tailwind CSS, Styled Components, CSS Modules, Material UI
+Testing: Jest, React Testing Library, Playwright, Storybook
+Build Tools: Webpack, Vite, ESLint, Prettier
+Design: Figma, Adobe XD, Responsive Design, Accessibility (WCAG 2.1)
+Backend Basics: Node.js, Express, REST APIs
+Tools: Git, npm, Vercel, Netlify
+
+WORK EXPERIENCE
+---------------
+Frontend Developer — DesignTech Solutions, Chicago, IL
+Jun 2022 – Present
+• Built component library with 60+ reusable React components used across
+  4 product teams, reducing development time by 30%
+• Implemented accessibility improvements achieving WCAG 2.1 AA compliance
+• Optimized Core Web Vitals: LCP reduced from 4.2s to 1.8s, CLS from 0.25 to 0.05
+• Collaborated closely with UX team translating Figma designs to production code
+
+Junior Frontend Developer — AppWorks Studio, Chicago, IL
+Aug 2021 – May 2022
+• Developed responsive web applications using React and TypeScript
+• Created reusable form components with validation using React Hook Form
+• Wrote unit and integration tests achieving 85% code coverage
+• Participated in design reviews and provided technical feasibility feedback
+
+Freelance Web Developer
+Jan 2020 – Jul 2021
+• Built 10+ websites for small businesses using React and Next.js
+• Implemented e-commerce solutions with Shopify and custom React frontends
+• Achieved 95+ Lighthouse scores for performance and accessibility
+
+EDUCATION
+---------
+B.A. Computer Science — University of Illinois at Chicago (2020)
+GPA: 3.6/4.0
+
+CERTIFICATIONS
+--------------
+• Meta Frontend Developer Professional Certificate (2022)
+• Google UX Design Certificate (2021)

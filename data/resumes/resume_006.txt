@@ -1,0 +1,51 @@
+RESUME — EMMA WILLIAMS
+=======================
+Email: emma.williams@email.com | Phone: +1-555-0106
+LinkedIn: linkedin.com/in/emmawilliams
+Location: Denver, CO
+
+PROFESSIONAL SUMMARY
+--------------------
+Full-Stack Developer with 4 years of experience building modern web applications.
+Proficient in React, Python (Django/FastAPI), and PostgreSQL. Strong advocate
+for test-driven development and agile methodologies. Experience with both
+startup and enterprise environments.
+
+TECHNICAL SKILLS
+----------------
+Languages: Python, JavaScript, TypeScript, SQL
+Frontend: React, Next.js, Redux, HTML5, CSS3, Tailwind CSS
+Backend: Django, FastAPI, Flask, Node.js, Express
+Databases: PostgreSQL, MySQL, MongoDB, Redis
+Cloud: AWS (EC2, S3, RDS, Lambda), Heroku, Vercel
+Testing: Pytest, Jest, Selenium, Postman
+Tools: Git, Docker, GitHub Actions, Celery, RabbitMQ
+
+WORK EXPERIENCE
+---------------
+Full-Stack Developer — InnovateTech, Denver, CO
+Jan 2023 – Present
+• Built SaaS platform for project management using React, FastAPI, and
+  PostgreSQL serving 50K+ users
+• Implemented real-time collaboration features using WebSockets
+• Designed REST API with 200+ endpoints and comprehensive OpenAPI documentation
+• Set up automated testing pipeline achieving 90% code coverage
+• Reduced page load times by 45% through code splitting and lazy loading
+
+Software Developer — StartupHub, Boulder, CO
+Jun 2021 – Dec 2022
+• Developed e-learning platform using Django and React with video streaming
+• Built payment integration with Stripe processing $2M+ monthly transactions
+• Created admin dashboard for content management and analytics
+• Implemented user authentication with OAuth2 and JWT
+
+Junior Developer — CodeCraft Agency, Denver, CO
+Mar 2020 – May 2021
+• Built client websites using React and Django
+• Integrated CMS solutions (WordPress, Strapi) with custom frontends
+• Participated in daily standups and bi-weekly sprint planning
+
+EDUCATION
+---------
+B.S. Computer Science — Colorado State University (2020)
+GPA: 3.5/4.0

@@ -1,0 +1,52 @@
+RESUME — CARLOS MARTINEZ
+==========================
+Email: carlos.martinez@email.com | Phone: +1-555-0109
+LinkedIn: linkedin.com/in/carlosmartinez
+Location: Miami, FL
+
+PROFESSIONAL SUMMARY
+--------------------
+Product Manager turned Full-Stack Developer with 3 years of engineering
+experience and 2 years of product management. Unique blend of technical and
+business skills. Proficient in React, Node.js, and Python. Excels at
+translating user needs into technical solutions.
+
+TECHNICAL SKILLS
+----------------
+Languages: JavaScript, TypeScript, Python, SQL
+Frontend: React, Angular, Vue.js, HTML5, CSS3, Bootstrap
+Backend: Node.js, Express, Django, Flask
+Databases: PostgreSQL, MongoDB, Firebase
+Cloud: AWS (basic), Heroku, Netlify, Vercel
+Tools: Git, Jira, Confluence, Figma, Amplitude, Mixpanel
+PM Skills: User Research, A/B Testing, Roadmapping, Agile/Scrum
+
+WORK EXPERIENCE
+---------------
+Full-Stack Developer — GrowthTech, Miami, FL
+Jan 2023 – Present
+• Built customer analytics dashboard using React and Python/Flask
+• Developed API integrations with 5+ third-party services (Salesforce,
+  HubSpot, Slack)
+• Implemented user onboarding flow increasing activation rate by 20%
+• Led technical planning sessions bridging product and engineering teams
+
+Software Developer — Digital Solutions Co., Miami, FL
+Jun 2021 – Dec 2022
+• Created inventory management system using MERN stack
+• Built automated reporting tools saving 10+ hours/week for operations team
+• Developed Slack bot for team productivity tracking
+• Wrote technical documentation and API guides
+
+Product Manager — TechVentures, Atlanta, GA
+Mar 2019 – May 2021
+• Managed product roadmap for B2B SaaS platform with $5M ARR
+• Conducted 50+ user interviews to inform feature prioritization
+• Achieved 35% increase in user retention through data-driven improvements
+• Coordinated cross-functional teams of engineers, designers, and marketers
+
+EDUCATION
+---------
+MBA — Emory University, Atlanta, GA (2019)
+B.S. Information Systems — Florida International University (2017)
+GPA: 3.4/4.0
