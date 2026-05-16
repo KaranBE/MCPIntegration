@@ -1,32 +1,47 @@
-# 🎯 AI Profile Matching Agent
+# AI Profile Matching Agent
 
 An intelligent resume-to-job-description matching system built with **LangGraph**, **ChromaDB**, and **Ollama** (local LLM inference).
 
 ## Architecture
 
+### State machine (LangGraph)
+
+```mermaid
+stateDiagram-v2
+  [*] --> route_entry
+  route_entry --> parse_jd: mode == "workflow"
+  route_entry --> chat: mode == "chat"
+
+  parse_jd --> extract_requirements
+  extract_requirements --> search_resumes
+  search_resumes --> rank_candidates
+  rank_candidates --> generate_report
+
+  generate_report --> human_feedback: human_feedback provided
+  generate_report --> [*]: no feedback
+  human_feedback --> [*]
+
+  chat --> [*]
 ```
-START → route_entry() → Parse JD → Extract Requirements → Search Resumes (RAG) →
-  Rank Candidates (LLM) → Generate Report → route_after_report() → Human Feedback → END
-                                                                  └→ END (no feedback)
-  route_entry() → Chat Node → END  (chat mode)
-```
+
+More detail: see `docs/state_machine.md`.
 
 ## Project Structure
 
 ```
 profile-matching/
-├── config.py              # Centralized configuration
-├── file_tools.py          # Milestone 1: File system tools & resume parsing
-├── rag_engine.py          # Milestone 2: ChromaDB RAG engine
-├── matching_agent.py      # Milestone 3: LangGraph agent (state machine)
-├── app.py                 # Streamlit conversational UI (premium design)
-├── test_scenarios.py      # 7 automated test conversation flows
-├── requirements.txt       # Python dependencies
-├── .env.example           # Environment variable template
-├── data/
-│   ├── resumes/           # 10 sample resumes (.txt)
-│   └── job_descriptions/  # 3 sample JDs (.txt)
-└── chroma_db/             # Vector store (auto-generated, gitignored)
+|-- config.py              # Centralized configuration
+|-- file_tools.py          # Milestone 1: File system tools & resume parsing
+|-- rag_engine.py          # Milestone 2: ChromaDB RAG engine
+|-- matching_agent.py      # Milestone 3: LangGraph agent (state machine)
+|-- app.py                 # Streamlit conversational UI
+|-- test_scenarios.py      # 7 automated test conversation flows
+|-- requirements.txt       # Python dependencies
+|-- .env.example           # Environment variable template
+|-- data/
+|   |-- resumes/           # 10 sample resumes (.txt)
+|   `-- job_descriptions/  # 3 sample JDs (.txt)
+`-- chroma_db/             # Vector store (auto-generated, gitignored)
 ```
 
 ## Setup
@@ -54,15 +69,15 @@ streamlit run app.py
 - **Tool functions**: `extract_requirements()`, `compare_candidates()`, `generate_interview_questions()`
 
 ### Part B: Interactive Chat Interface (app.py)
-- Premium Streamlit UI with glassmorphism design, gradient backgrounds, Inter font
-- Workflow pipeline visualization (Parse JD ✅ → Extract ✅ → Search ✅ → Rank ✅ → Report ✅)
+- Premium Streamlit UI (glassmorphism design, gradients, Inter font)
+- Workflow pipeline visualization (Parse JD -> Extract -> Search -> Rank -> Report)
 - Interactive candidate cards with scores, recommendations, strengths & gaps
 - Natural language queries: *"Find candidates with React and 3+ years"*
 - Comparison: *"Compare the top 3 matches side by side"*
 - Explainability: *"Why did John rank higher than Jane?"*
 
 ### Part C: Advanced Capabilities
-- **Multi-round screening**: Initial → Deep Analysis → Final Hire/No-Hire (3 rounds)
+- **Multi-round screening**: Initial -> Deep Analysis -> Final Hire/No-Hire (3 rounds)
 - **Explainability**: detailed match reports with strengths, gaps, scores
 - **Human feedback loop**: adjust requirements mid-conversation and re-rank
 - **Cross-domain matching**: works across React, ML, DevOps, and other JDs
@@ -112,3 +127,4 @@ print(agent.explain_ranking("John Mitchell"))
 | Embeddings | SentenceTransformers (default) |
 | UI | Streamlit |
 | Language | Python 3.10+ |
+
