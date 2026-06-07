@@ -77,7 +77,7 @@ def chunk_text(text: str, chunk_size: int = CHUNK_SIZE, overlap: int = CHUNK_OVE
 # ── Indexing ─────────────────────────────────────────────────────────────
 
 
-def index_resumes(force_reindex: bool = False) -> dict:
+def index_resumes(resumes: Optional[list[dict]] = None, force_reindex: bool = False) -> dict:
     """
     Index all resumes into ChromaDB.
     Returns stats about the indexing operation.
@@ -88,7 +88,8 @@ def index_resumes(force_reindex: bool = False) -> dict:
     existing = collection.get()
     existing_ids = set(existing["ids"]) if existing["ids"] else set()
 
-    resumes = get_all_resumes_with_content()
+    if resumes is None:
+        resumes = get_all_resumes_with_content()
     stats = {"total_resumes": len(resumes), "indexed": 0, "skipped": 0, "chunks_added": 0}
 
     for resume in resumes:

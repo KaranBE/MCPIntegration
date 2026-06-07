@@ -16,9 +16,10 @@ from rich.markdown import Markdown
 from rich.table import Table
 from rich import box
 
-from matching_agent import ProfileMatchingAgent
-from file_tools import list_resumes, list_job_descriptions, read_file
+from matching_agent import ProfileMatchingAgent, get_all_resumes_with_content
+from mcp_client import MCPClientManager
 from rag_engine import index_resumes
+import os
 
 console = Console()
 
@@ -80,7 +81,7 @@ def scenario_1():
     agent = ProfileMatchingAgent()
 
     # Load the sample JD
-    jd_text = read_file("data/job_descriptions/senior_react_developer.txt")
+    jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/senior_react_developer.txt"})
     show_step("Loading JD", f"senior_react_developer.txt ({len(jd_text)} chars)")
 
     # Run full workflow
@@ -116,7 +117,7 @@ def scenario_2():
     console.print("  [dim]Tests conversational queries after a workflow run[/dim]\n")
 
     agent = ProfileMatchingAgent()
-    jd_text = read_file("data/job_descriptions/senior_react_developer.txt")
+    jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/senior_react_developer.txt"})
 
     show_step("Running workflow first...")
     timed(agent.run_full_workflow, jd_text)
@@ -157,7 +158,7 @@ def scenario_3():
     agent = ProfileMatchingAgent()
 
     try:
-        jd_text = read_file("data/job_descriptions/ml_engineer.txt")
+        jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/ml_engineer.txt"})
     except FileNotFoundError:
         jd_text = """Machine Learning Engineer — 3+ years ML experience required.
 Must-have: Python, PyTorch/TensorFlow, production ML deployment, NLP,
@@ -188,7 +189,7 @@ def scenario_4():
     console.print("  [dim]Tests 3-round progressive screening with deeper analysis[/dim]\n")
 
     agent = ProfileMatchingAgent()
-    jd_text = read_file("data/job_descriptions/senior_react_developer.txt")
+    jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/senior_react_developer.txt"})
 
     show_step("Running multi-round screening (3 rounds)...")
     result = timed(agent.multi_round_screen, jd_text)
@@ -212,7 +213,7 @@ def scenario_5():
     console.print("  [dim]Tests workflow with recruiter feedback to re-evaluate[/dim]\n")
 
     agent = ProfileMatchingAgent()
-    jd_text = read_file("data/job_descriptions/senior_react_developer.txt")
+    jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/senior_react_developer.txt"})
 
     show_step("Initial workflow run...")
     result = timed(agent.run_full_workflow, jd_text)
@@ -240,7 +241,7 @@ def scenario_6():
     console.print("  [dim]Tests explain_ranking() and skill-based chat queries[/dim]\n")
 
     agent = ProfileMatchingAgent()
-    jd_text = read_file("data/job_descriptions/senior_react_developer.txt")
+    jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/senior_react_developer.txt"})
 
     show_step("Running workflow...")
     timed(agent.run_full_workflow, jd_text)
@@ -274,7 +275,7 @@ def scenario_7():
     agent = ProfileMatchingAgent()
 
     try:
-        jd_text = read_file("data/job_descriptions/devops_engineer.txt")
+        jd_text = agent.mcp_client.call_tool("read_file", {"filepath": "data/job_descriptions/devops_engineer.txt"})
     except FileNotFoundError:
         jd_text = """Senior DevOps Engineer — 4+ years DevOps/SRE.
 Must-have: AWS/GCP, Kubernetes, Docker, Terraform, CI/CD, Python/Bash, monitoring.
@@ -294,21 +295,89 @@ Nice-to-have: CKA certification, Istio, GitOps, cost optimization."""
     console.print("  [bold green]✅ Scenario 7 PASSED[/bold green]")
 
 
+# ── Scenario 8: MCP-specific Capabilities (Watch & Batch) ────────────────
+
+def scenario_8():
+    header("MCP Capabilities — Watch Directory & Batch Process", 8)
+    console.print("  [dim]Tests the new watch_directory() and batch_process() tools[/dim]\n")
+
+    client = MCPClientManager()
+    try:
+        # Test watch_directory
+        watch_dir = "data/job_descriptions"
+        show_step(f"Calling watch_directory on '{watch_dir}'...")
+        initial_files = client.call_tool("watch_directory", {"directory_path": watch_dir})
+        show_step(f"Initial files detected: {len(initial_files)}")
+        for f in initial_files:
+            console.print(f"    • {os.path.basename(f)}")
+
+        # Call again — should be empty
+        show_step("Calling watch_directory again (should be empty)...")
+        second_files = client.call_tool("watch_directory", {"directory_path": watch_dir})
+        show_step(f"Second call files detected: {len(second_files)}")
+        assert len(second_files) == 0, "❌ Expected no new files on second check"
+
+        # Create a dummy file
+        dummy_file = os.path.join(watch_dir, "temp_dummy_jd.txt")
+        show_step(f"Creating dummy file '{dummy_file}'...")
+        with open(dummy_file, "w", encoding="utf-8") as f:
+            f.write("Dummy job description for testing watch_directory.")
+
+        try:
+            show_step("Calling watch_directory after file creation...")
+            third_files = client.call_tool("watch_directory", {"directory_path": watch_dir})
+            show_step(f"Third call files detected: {len(third_files)}")
+            assert len(third_files) == 1, "❌ Expected exactly 1 new file"
+            assert third_files[0].endswith("temp_dummy_jd.txt"), "❌ Expected dummy file to be detected"
+            console.print(f"    • Detected: {os.path.basename(third_files[0])}")
+        finally:
+            # Clean up dummy file
+            if os.path.exists(dummy_file):
+                os.remove(dummy_file)
+
+        # Clean up watch state file so next test runs fresh
+        state_file = os.path.join(watch_dir, ".mcp_watch_state.json")
+        if os.path.exists(state_file):
+            os.remove(state_file)
+
+        # Test batch_process
+        resumes_list = client.call_tool("list_resumes")
+        filepaths = [r["path"] for r in resumes_list[:3]] # Take first 3 resumes
+
+        show_step(f"Calling batch_process on {len(filepaths)} files...")
+        batch_results = client.call_tool("batch_process", {"filepaths": filepaths})
+        
+        show_step("Batch results summary:")
+        for fp, content in batch_results.items():
+            status = "Error" if content.startswith("Error:") else "Success"
+            console.print(f"    • {os.path.basename(fp)}: {status} ({len(content)} chars)")
+            assert not content.startswith("Error:"), f"❌ Error reading {fp}"
+
+        console.print("  [bold green]✅ Scenario 8 PASSED[/bold green]")
+    finally:
+        client.close()
+
+
 # ── Main Runner ──────────────────────────────────────────────────────────
 
 def run_all():
     console.print(Panel(
         "[bold white]Profile Matching Agent — Test Scenarios[/bold white]\n"
-        "[dim]Running 7 conversation flows to validate agent reasoning[/dim]",
+        "[dim]Running 8 conversation flows to validate agent reasoning and MCP capabilities[/dim]",
         title="🧪 Test Suite",
         border_style="bright_magenta",
         padding=(1, 2),
     ))
 
     # Ensure resumes are indexed first
-    console.print("\n[bold]Indexing resumes...[/bold]")
-    stats = index_resumes()
-    console.print(f"  Indexed {stats['total_resumes']} resumes, {stats['chunks_added']} new chunks\n")
+    console.print("\n[bold]Indexing resumes via MCP...[/bold]")
+    temp_client = MCPClientManager()
+    try:
+        resumes = get_all_resumes_with_content(temp_client)
+        stats = index_resumes(resumes=resumes)
+        console.print(f"  Indexed {stats['total_resumes']} resumes, {stats['chunks_added']} new chunks\n")
+    finally:
+        temp_client.close()
 
     scenarios = [
         ("Full Workflow", scenario_1),
@@ -318,6 +387,7 @@ def run_all():
         ("Human Feedback", scenario_5),
         ("Explainability", scenario_6),
         ("DevOps Cross-Domain", scenario_7),
+        ("MCP Capabilities", scenario_8),
     ]
 
     results = []

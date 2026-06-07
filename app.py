@@ -7,9 +7,9 @@ agent reasoning display, and interactive candidate cards.
 
 import streamlit as st
 import time
-from matching_agent import ProfileMatchingAgent
-from file_tools import list_resumes, list_job_descriptions, read_file
+from matching_agent import ProfileMatchingAgent, get_all_resumes_with_content
 from rag_engine import index_resumes
+from mcp_client import MCPClientManager
 
 # ── Page Config ──────────────────────────────────────────────────────────
 
@@ -187,8 +187,10 @@ st.markdown("""
 
 # ── Session State Init ───────────────────────────────────────────────────
 
+if "mcp_client" not in st.session_state:
+    st.session_state.mcp_client = MCPClientManager()
 if "agent" not in st.session_state:
-    st.session_state.agent = ProfileMatchingAgent()
+    st.session_state.agent = ProfileMatchingAgent(mcp_client=st.session_state.mcp_client)
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 if "workflow_run" not in st.session_state:
@@ -205,17 +207,18 @@ with st.sidebar:
 
     # Index management
     st.markdown("##### 📂 Resume Index")
-    resumes = list_resumes()
+    resumes = st.session_state.mcp_client.call_tool("list_resumes")
     col1, col2 = st.columns(2)
     with col1:
         st.metric("Resumes", len(resumes))
     with col2:
-        jds = list_job_descriptions()
+        jds = st.session_state.mcp_client.call_tool("list_job_descriptions")
         st.metric("Job Descs", len(jds))
 
     if st.button("🔄 Re-Index All", use_container_width=True):
         with st.spinner("Indexing resumes..."):
-            stats = index_resumes(force_reindex=True)
+            resumes_content = get_all_resumes_with_content(st.session_state.mcp_client)
+            stats = index_resumes(resumes=resumes_content, force_reindex=True)
         st.success(f"✅ {stats['indexed']} resumes → {stats['chunks_added']} chunks")
 
     st.markdown("---")
@@ -229,7 +232,8 @@ with st.sidebar:
         if jds:
             selected = st.selectbox("Select JD:", [j["filename"] for j in jds], label_visibility="collapsed")
             if selected:
-                jd_text = read_file([j["path"] for j in jds if j["filename"] == selected][0])
+                selected_path = [j["path"] for j in jds if j["filename"] == selected][0]
+                jd_text = st.session_state.mcp_client.call_tool("read_file", {"filepath": selected_path})
                 with st.expander("Preview JD", expanded=False):
                     st.text(jd_text[:500] + "..." if len(jd_text) > 500 else jd_text)
         else:

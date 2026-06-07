@@ -20,13 +20,45 @@ from config import (
     OLLAMA_MODEL,
     OLLAMA_BASE_URL,
 )
-from file_tools import (
-    get_all_resumes_with_content,
-    list_resumes,
-    read_file,
-    read_resume,
-)
+from mcp_client import MCPClientManager
 from rag_engine import index_resumes, search_resumes, search_by_skills
+
+
+# ── Helper to fetch resumes via MCP ──────────────────────────────────────
+
+
+def get_all_resumes_with_content(client: MCPClientManager) -> list[dict]:
+    """Load all resumes and content via MCP client tools."""
+    resumes_info = client.call_tool("list_resumes")
+    if not resumes_info:
+        return []
+
+    filepaths = [r["path"] for r in resumes_info]
+    contents_map = client.call_tool("batch_process", {"filepaths": filepaths})
+
+    from file_tools import extract_candidate_name, parse_resume_sections
+
+    results = []
+    for r in resumes_info:
+        try:
+            content = contents_map.get(r["path"])
+            if not content or content.startswith("Error:"):
+                continue
+            name = extract_candidate_name(content)
+            sections = parse_resume_sections(content)
+            results.append(
+                {
+                    "id": r["id"],
+                    "filename": r["filename"],
+                    "path": r["path"],
+                    "name": name,
+                    "content": content,
+                    "sections": sections,
+                }
+            )
+        except Exception as e:
+            print(f"Error reading {r['filename']} via MCP client: {e}")
+    return results
 
 
 # ── Agent State ──────────────────────────────────────────────────────────
@@ -45,6 +77,8 @@ class AgentState(TypedDict):
     human_feedback: str
     mode: str  # "workflow" | "chat"
     current_query: str
+    mcp_client: Any  # MCPClientManager instance
+
 
 
 # ── LLM Setup ───────────────────────────────────────────────────────────
@@ -192,9 +226,11 @@ def extract_requirements_node(state: AgentState) -> dict:
 def search_resumes_node(state: AgentState) -> dict:
     """Node: Search resumes using RAG based on extracted requirements."""
     requirements = state.get("requirements", {})
+    client = state.get("mcp_client")
 
-    # Ensure resumes are indexed
-    stats = index_resumes()
+    # Ensure resumes are indexed using MCP client
+    resumes = get_all_resumes_with_content(client)
+    stats = index_resumes(resumes=resumes)
 
     # Build search query from requirements
     skills = requirements.get("key_skills", [])
@@ -221,14 +257,15 @@ def rank_candidates_node(state: AgentState) -> dict:
     candidates = state.get("candidates", [])
     requirements = state.get("requirements", {})
     screening_round = state.get("screening_round", 1)
+    client = state.get("mcp_client")
 
     if not candidates:
         return {"messages": [AIMessage(content="⚠ No candidates to rank.")]}
 
     llm = _get_llm()
 
-    # Load full resume content for each candidate
-    all_resumes = {r["id"]: r for r in get_all_resumes_with_content()}
+    # Load full resume content for each candidate using MCP client
+    all_resumes = {r["id"]: r for r in get_all_resumes_with_content(client)}
 
     # Build a single prompt with ALL candidates (truncated summaries)
     candidate_summaries = []
@@ -429,9 +466,10 @@ def chat_node(state: AgentState) -> dict:
     query = state.get("current_query", "")
     rankings = state.get("rankings", [])
     requirements = state.get("requirements", {})
+    client = state.get("mcp_client")
 
     llm = _get_llm()
-    all_resumes = {r["id"]: r for r in get_all_resumes_with_content()}
+    all_resumes = {r["id"]: r for r in get_all_resumes_with_content(client)}
 
     # Build context
     context_parts = []
@@ -561,7 +599,10 @@ class ProfileMatchingAgent:
     Supports both full workflow runs and conversational queries.
     """
 
-    def __init__(self):
+    def __init__(self, mcp_client: Optional[MCPClientManager] = None):
+        # If mcp_client is passed, use it; otherwise create a new one
+        self.mcp_client = mcp_client if mcp_client is not None else MCPClientManager()
+        self._own_client = mcp_client is None
         self.app = compile_agent()
         self._state: dict = {
             "messages": [],
@@ -576,6 +617,18 @@ class ProfileMatchingAgent:
             "current_query": "",
         }
 
+    def close(self):
+        """Shut down the MCP client if we own it."""
+        if hasattr(self, "_own_client") and self._own_client and hasattr(self, "mcp_client") and self.mcp_client:
+            try:
+                self.mcp_client.close()
+            except Exception:
+                pass
+            self.mcp_client = None
+
+    def __del__(self):
+        self.close()
+
     def run_full_workflow(self, jd_text: str, feedback: str = "") -> dict:
         """Run the complete matching workflow for a job description."""
         state = {
@@ -589,6 +642,7 @@ class ProfileMatchingAgent:
             "human_feedback": feedback,
             "mode": "workflow",
             "current_query": "",
+            "mcp_client": self.mcp_client,
         }
 
         result = self.app.invoke(state)
@@ -602,6 +656,7 @@ class ProfileMatchingAgent:
             "messages": [HumanMessage(content=query)],
             "mode": "chat",
             "current_query": query,
+            "mcp_client": self.mcp_client,
         }
 
         result = self.app.invoke(state)
@@ -632,6 +687,7 @@ class ProfileMatchingAgent:
             result["candidates"] = [r for r in round1_rankings if r["resume_id"] in top_ids]
             result["screening_round"] = 2
             result["mode"] = "workflow"
+            result["mcp_client"] = self.mcp_client
 
             # Re-rank with deeper analysis
             deeper = rank_candidates_node(result)
